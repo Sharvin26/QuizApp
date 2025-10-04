@@ -19,15 +19,6 @@ const Navbar: React.FC<{}> = () => {
               <Link
                 p={2}
                 fontWeight={
-                  router.pathname === '/chat' ? 'extrabold' : 'normal'
-                }
-                onClick={() => router.push('/chat')}
-              >
-                Chat
-              </Link>
-              <Link
-                p={2}
-                fontWeight={
                   router.pathname === '/quiz/new' ? 'extrabold' : 'normal'
                 }
                 onClick={() => router.push('/quiz/new')}
