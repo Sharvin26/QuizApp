@@ -63,12 +63,24 @@ const Home = (props) => {
 };
 
 export async function getServerSideProps(_context) {
-  const quiz = await getAllQuiz();
-  const users = await getAllUsers();
-  const data = quiz.map((singleQuiz: any) => {
-    return { ...singleQuiz, user: users.find((user) => user.id === singleQuiz.userId)};
-  });
-  return { props: { quiz: JSON.stringify(data) } };
+  // TODO: Replace with actual data fetching once Firebase credentials are configured.
+  // Using mock data because the application cannot connect to Firebase without valid credentials.
+  const mockQuiz = [{
+    id: '1',
+    title: 'Sample MRCP Quiz',
+    description: 'A sample quiz about cardiology for MRCP preparation.',
+    userId: 'mockUser',
+    questions: [
+      { question: 'What is the first-line treatment for acute myocardial infarction?', answer: 'Aspirin' },
+      { question: 'What is a common side effect of ACE inhibitors?', answer: 'Dry cough' }
+    ],
+    user: {
+      id: 'mockUser',
+      name: 'Dr. Mock'
+    }
+  }];
+
+  return { props: { quiz: JSON.stringify(mockQuiz) } };
 }
 
 export default Home;

@@ -1,0 +1,7 @@
+
+> quizapp@0.1.0 dev
+> next dev
+
+warn  - Port 3000 is in use, trying 3001 instead.
+ready - started server on 0.0.0.0:3001, url: http://localhost:3001
+info  - Loaded env from /app/.env.local
